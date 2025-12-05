@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя лабораторная работа</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #f0f0f0;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Лабораторная работа №13</h1>
+        <p>Автоматический деплой в облако</p>
+        <p>Студент: Камал конечно!</p>
+        <button onclick="testAPI()">Проверить API</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function testAPI() {
+            const response = await fetch('/api/hello');
+            const data = await response.json();
+            document.getElementById('result').innerHTML =
+                `✅ ${data.message}`;
+        }
+    </script>
+</body>
+</html>
